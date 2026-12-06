@@ -12,7 +12,9 @@
     "test:unit": "vitest run src/lib/session.test.ts src/app/api/health/route.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "node scripts/seed-startups.mjs"
+    "db:seed": "node scripts/seed-startups.mjs",
+    "research:validate": "node scripts/validate-founder-research.mjs",
+    "research:import": "node scripts/import-founder-research.mjs"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

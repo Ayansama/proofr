@@ -26,4 +26,6 @@ Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. `npm t
 
 The directory shows source links, checked dates, and email provenance. A published email is **not** a verified mailbox or permission to contact someone. Founder background is left blank where a source did not establish it. The dataset and research limits are documented in `docs/phase-2.md`.
 
+Founder discovery is documented in `docs/founder-discovery.md`. Research agents return review batches under `data/research/`; validate one with `npm run research:validate -- --file=...`, inspect the dry run with `npm run research:import -- --file=...`, and use `--apply` only after human review. The importer uses the direct Neon connection and never guesses or silently replaces a founder identity.
+
 There is no founder email sending or LLM call yet. Future provider keys must stay in Render environment settings.

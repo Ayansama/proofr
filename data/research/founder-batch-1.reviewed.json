@@ -2,6 +2,7 @@
   {
     "slug": "zomato",
     "founderName": "Deepinder Goyal",
+    "founderIdentityVerified": true,
     "currentAssociation": "current",
     "founderRole": "Vice Chairman & Non-Executive Director",
     "founderBackground": "Deepinder Goyal earned an integrated M.Tech in Mathematics and Computing from IIT Delhi and worked at Bain & Company before founding Zomato.",
@@ -16,6 +17,7 @@
   {
     "slug": "swiggy",
     "founderName": "Sriharsha Majety",
+    "founderIdentityVerified": true,
     "currentAssociation": "current",
     "founderRole": "Managing Director and Group CEO",
     "founderBackground": "Sriharsha Majety earned an engineering degree from BITS Pilani and an MBA from IIM Calcutta. He began his career in investment banking at Nomura International in the United Kingdom.",
@@ -30,6 +32,7 @@
   {
     "slug": "zepto",
     "founderName": "Aadit Palicha",
+    "founderIdentityVerified": true,
     "currentAssociation": "current",
     "founderRole": "Managing Director and CEO",
     "founderBackground": "Aadit Palicha completed the IB Diploma Programme at GEMS Modern Academy in Dubai in 2020. He was admitted to Stanford University's computer science engineering programme but left to pursue entrepreneurship before co-founding Zepto.",
@@ -44,6 +47,7 @@
   {
     "slug": "rapido",
     "founderName": "Rishikesh S R",
+    "founderIdentityVerified": true,
     "currentAssociation": "unclear",
     "founderRole": "Co-founder",
     "founderBackground": "Rishikesh S R studied computer science at PES University, founded IMPStant, and co-founded Karrier before co-founding Rapido in 2015.",
@@ -58,6 +62,7 @@
   {
     "slug": "delhivery",
     "founderName": "Sahil Barua",
+    "founderIdentityVerified": true,
     "currentAssociation": "current",
     "founderRole": "Managing Director and CEO",
     "founderBackground": "Sahil Barua earned a mechanical engineering degree from NIT Karnataka, Surathkal, and a postgraduate diploma in management from IIM Bangalore. He worked as a consultant at Bain & Company before co-founding Delhivery.",
