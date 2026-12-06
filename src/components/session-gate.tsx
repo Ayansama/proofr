@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+const SessionReadyContext = createContext(false);
+export function useSessionReady() { return useContext(SessionReadyContext); }
 export function SessionGate({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   useEffect(() => {
@@ -26,9 +28,9 @@ export function SessionGate({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       )}
-      <div hidden={state !== "ready"} inert={state !== "ready"}>
-        {children}
-      </div>
+      <SessionReadyContext.Provider value={state === "ready"}>
+        <div hidden={state !== "ready"} inert={state !== "ready"}>{children}</div>
+      </SessionReadyContext.Provider>
     </>
   );
 }

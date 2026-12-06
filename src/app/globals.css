@@ -331,3 +331,29 @@ h1 em {
   .company-grid, .profile-columns, .directory-filters { grid-template-columns: 1fr; }
   .company-card, .profile-panel { padding: 20px; }
 }
+.profile-workbench { display: grid; gap: 18px; max-width: 850px; }
+.workbench-panel, .match-list, .match-detail { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 26px; min-width: 0; }
+.workbench-panel h2, .match-list h2, .match-detail h2 { font-size: 23px; margin: 0 0 10px; }
+.workbench-panel p, .match-help { color: var(--muted); line-height: 1.55; font-size: 14px; }
+.workbench-panel label { display: grid; gap: 7px; font-weight: 700; font-size: 13px; margin: 18px 0; }
+.workbench-panel input, .workbench-panel textarea { width: 100%; padding: 11px; border: 1px solid #ccd5e2; border-radius: 8px; font: inherit; font-weight: 400; color: var(--ink); }
+.workbench-panel input:focus-visible, .workbench-panel textarea:focus-visible { outline: 3px solid #6c91ff; outline-offset: 2px; }
+.workbench-panel textarea { resize: vertical; }
+.facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.workbench-actions, .match-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.workbench-panel button { border: 0; cursor: pointer; }
+.workbench-panel button:disabled { opacity: .55; cursor: wait; }
+.profile-status { margin: 18px 0 0 !important; }
+.matches-layout { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: start; margin-top: 36px; }
+.match-list { display: grid; gap: 7px; }
+.match-row { width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 14px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; color: var(--ink); }
+.match-row.selected { border-color: var(--blue); background: #f3f6ff; }
+.match-row span { display: grid; gap: 4px; }
+.match-row small { color: var(--muted); line-height: 1.35; }
+.match-row b { color: var(--blue); white-space: nowrap; }
+.match-detail-head { display: flex; justify-content: space-between; color: var(--blue); font-size: 13px; font-weight: 700; }
+.match-detail h2 { margin-top: 20px; }
+.match-detail h3 { margin-top: 28px; }
+.match-detail li { margin: 10px 0; line-height: 1.5; }
+.match-links a { color: var(--blue); font-size: 13px; font-weight: 700; }
+@media (max-width: 760px) { .facts-grid, .matches-layout { grid-template-columns: 1fr; } .workbench-panel, .match-list, .match-detail { padding: 20px; } }

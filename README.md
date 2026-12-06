@@ -1,6 +1,6 @@
 # Proofr
 
-A startup outreach workspace for the Proofr internship assignment. Phases 1 and 2 provide the app shell, isolated demo sessions, health checks, and a sourced directory of 50 Indian technology companies and founders. Later phases add profile matching, drafts, and test sending.
+A startup outreach workspace for the Proofr internship assignment. Phases 1–3 provide isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, and explainable matching. Later phases add drafts and test sending.
 
 ## Stack
 
@@ -12,13 +12,14 @@ Next.js, TypeScript, Tailwind CSS, Drizzle ORM, Zod, Neon Postgres, Vitest, and 
 2. Create a Neon Postgres database. Copy `.env.example` to `.env.local` and set `DATABASE_URL` to the pooled Neon URL and `DATABASE_DIRECT_URL` to its direct URL. Never commit this file.
 3. Run `npm run db:migrate` with `DATABASE_DIRECT_URL` set. The migrations are checked into `drizzle/`.
 4. Run `npm run db:seed` to import the 50 directory records from `data/startups.json`. This is an explicit, repeatable operation; app startup does not seed.
-5. Run `npm run dev` and open `http://localhost:3000`.
+5. Optionally set `GROQ_API_KEY` and `GROQ_MODEL`, plus `GEMINI_API_KEY` and `GEMINI_MODEL`. Extraction tries Groq, then Gemini, then manual entry. Resume text is sent to the configured provider, so use test data until you are ready to share a real resume with it.
+6. Run `npm run dev` and open `http://localhost:3000`.
 
 Each browser receives an opaque, HttpOnly, same-site cookie. Only its SHA-256 hash is stored in Postgres. Sessions expire after 14 days. “Reset my demo” deletes the session and its private rows. A cleared cookie loses access to the previous session.
 
 ## Checks
 
-Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. `npm test` requires `TEST_DATABASE_URL` to point to a separate migrated and seeded Neon branch and fails clearly if it is absent. Use its direct connection string. `npm run test:unit` runs checks that do not need Postgres. Run `npx playwright test --workers=1` with the app pointed at the test branch.
+Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. `npm test` requires `TEST_DATABASE_URL` to point to a separate migrated and seeded Neon branch and fails clearly if it is absent. Use its direct connection string. Run `npm run db:migrate:test` before the database tests. `npm run test:unit` runs checks that do not need Postgres. Run `npx playwright test --workers=1` with `DATABASE_URL` pointed at the test branch. `test-data/synthetic-resume.pdf` is a fictional sample for the upload journey.
 
 ## Render
 
@@ -28,4 +29,6 @@ The directory shows source links, checked dates, and email provenance. A publish
 
 Founder discovery is documented in `docs/founder-discovery.md`. Research agents return review batches under `data/research/`; validate one with `npm run research:validate -- --file=...`, inspect the dry run with `npm run research:import -- --file=...`, and use `--apply` only after human review. The importer uses the direct Neon connection and never guesses or silently replaces a founder identity.
 
-There is no founder email sending or LLM call yet. Future provider keys must stay in Render environment settings.
+Profile import accepts a text PDF up to 5 MB, pasted text, or manual facts. A scanned PDF requires manual entry. The uploaded file is parsed in memory and never stored; extracted text is held until the profile is confirmed, then cleared. The matching score is a weighted evidence signal, not a probability or a hiring prediction. Missing founder facts contribute no points. See `src/lib/matching.ts` for the weights and rules.
+
+Groq and Gemini extraction calls are available when their API keys and model IDs are configured. Provider output is validated with Zod and must be reviewed by the visitor. There is no founder email sending yet. Keep provider keys in environment settings, never in the repository.

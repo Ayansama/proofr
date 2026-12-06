@@ -65,5 +65,22 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)(
         ]);
       }
     });
+    it("keeps confirmed profiles within their session and removes them on reset", async () => {
+      process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
+      const first = await createSession();
+      const second = await createSession();
+      try {
+        await getPool().query("insert into profiles(session_id, facts) values($1, $2)", [first.id, JSON.stringify({ education: [], employers: [], skills: ["React"], interests: [], targetRoles: [], preferredCity: "" })]);
+        const own = await getPool().query("select facts from profiles where session_id=$1", [first.id]);
+        const other = await getPool().query("select facts from profiles where session_id=$1", [second.id]);
+        expect(own.rows[0].facts.skills).toEqual(["React"]);
+        expect(other.rowCount).toBe(0);
+        expect(await deleteSession(first.token)).toBe(true);
+        const afterReset = await getPool().query("select 1 from profiles where session_id=$1", [first.id]);
+        expect(afterReset.rowCount).toBe(0);
+      } finally {
+        await getPool().query("delete from demo_sessions where id in ($1,$2)", [first.id, second.id]);
+      }
+    });
   },
 );

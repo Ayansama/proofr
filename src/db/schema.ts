@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, timestamp, text, date, uniqueIndex } from "drizzle-orm/pg-core";
+import { pgTable, uuid, varchar, timestamp, text, date, uniqueIndex, jsonb } from "drizzle-orm/pg-core";
 
 export const demoSessions = pgTable("demo_sessions", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -15,6 +15,13 @@ export const privateNotes = pgTable("private_notes", {
     .notNull()
     .references(() => demoSessions.id, { onDelete: "cascade" }),
   content: text("content").notNull(),
+});
+
+export const profiles = pgTable("profiles", {
+  sessionId: uuid("session_id").primaryKey().references(() => demoSessions.id, { onDelete: "cascade" }),
+  facts: jsonb("facts"),
+  sourceText: text("source_text"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const companies = pgTable("companies", {

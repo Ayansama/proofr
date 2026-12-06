@@ -5,6 +5,7 @@ const links = [
   { href: "/", name: "Overview" },
   { href: "/profile", name: "Profile" },
   { href: "/discover", name: "Discover" },
+  { href: "/matches", name: "Matches" },
   { href: "/drafts", name: "Drafts" },
   { href: "/outreach", name: "Outreach" },
 ];
