@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "zomato",
+    "founderName": "Deepinder Goyal",
+    "currentAssociation": "current",
+    "founderRole": "Vice Chairman & Non-Executive Director",
+    "founderBackground": "Deepinder Goyal earned an integrated M.Tech in Mathematics and Computing from IIT Delhi and worked at Bain & Company before founding Zomato.",
+    "founderSource": "https://www.eternal.com/investor-relations/governance/deepinder-goyal/",
+    "roleSource": "https://www.eternal.com/investor-relations/governance/deepinder-goyal/",
+    "backgroundSources": ["https://www.eternal.com/investor-relations/governance/deepinder-goyal/", "https://alumni.iitd.ac.in/distinguished-alum-award/388"],
+    "checkedAt": "2026-12-06",
+    "email": null,
+    "emailSource": null,
+    "emailStatus": "not_found"
+  },
+  {
+    "slug": "swiggy",
+    "founderName": "Sriharsha Majety",
+    "currentAssociation": "current",
+    "founderRole": "Managing Director and Group CEO",
+    "founderBackground": "Sriharsha Majety earned an engineering degree from BITS Pilani and an MBA from IIM Calcutta. He began his career in investment banking at Nomura International in the United Kingdom.",
+    "founderSource": "https://www.swiggy.com/corporate/profile-detail-page/",
+    "roleSource": "https://www.swiggy.com/corporate/governance/",
+    "backgroundSources": ["https://www.swiggy.com/corporate/profile-detail-page/"],
+    "checkedAt": "2026-12-06",
+    "email": null,
+    "emailSource": null,
+    "emailStatus": "not_found"
+  },
+  {
+    "slug": "zepto",
+    "founderName": "Aadit Palicha",
+    "currentAssociation": "current",
+    "founderRole": "Managing Director and CEO",
+    "founderBackground": "Aadit Palicha completed the IB Diploma Programme at GEMS Modern Academy in Dubai in 2020. He was admitted to Stanford University's computer science engineering programme but left to pursue entrepreneurship before co-founding Zepto.",
+    "founderSource": "https://www.gemsmodernacademy-dubai.com/Student-Life/Latest-Stories/Aadit-Palicha",
+    "roleSource": "https://investors.zepto.com/documents/Zepto%20Limited%20-%20UDRHP-I.pdf#page=90",
+    "backgroundSources": ["https://www.gemsmodernacademy-dubai.com/Student-Life/Latest-Stories/Aadit-Palicha", "https://www.livemint.com/companies/people/19yearold-duo-dropped-out-of-stanford-computer-science-program-to-set-up-a-startup-11635741711118.html"],
+    "checkedAt": "2026-12-06",
+    "email": null,
+    "emailSource": null,
+    "emailStatus": "not_found"
+  },
+  {
+    "slug": "rapido",
+    "founderName": "Rishikesh S R",
+    "currentAssociation": "unclear",
+    "founderRole": "Co-founder",
+    "founderBackground": "Rishikesh S R studied computer science at PES University, founded IMPStant, and co-founded Karrier before co-founding Rapido in 2015.",
+    "founderSource": "https://westbridgecap.com/people/founder/rishikesh-s-r",
+    "roleSource": "https://westbridgecap.com/people/founder/rishikesh-s-r",
+    "backgroundSources": ["https://westbridgecap.com/people/founder/rishikesh-s-r", "https://githubsatellite.com/speakers/Rishikesh-SR/"],
+    "checkedAt": "2026-12-06",
+    "email": null,
+    "emailSource": null,
+    "emailStatus": "not_found"
+  },
+  {
+    "slug": "delhivery",
+    "founderName": "Sahil Barua",
+    "currentAssociation": "current",
+    "founderRole": "Managing Director and CEO",
+    "founderBackground": "Sahil Barua earned a mechanical engineering degree from NIT Karnataka, Surathkal, and a postgraduate diploma in management from IIM Bangalore. He worked as a consultant at Bain & Company before co-founding Delhivery.",
+    "founderSource": "https://www.iimb.ac.in/iimb-alumnus-et-startup-awards-2019",
+    "roleSource": "https://www.delhivery.com/uploads/2026/08/Notice_FY26.pdf#page=1",
+    "backgroundSources": ["https://www.delhivery.com/uploads/2026/08/Notice_FY26.pdf#page=17", "https://www.iimb.ac.in/iimb-alumnus-et-startup-awards-2019"],
+    "checkedAt": "2026-12-06",
+    "email": null,
+    "emailSource": null,
+    "emailStatus": "not_found"
+  }
+]
