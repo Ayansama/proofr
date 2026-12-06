@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Proofr
 
-## Getting Started
+A startup outreach workspace for the Proofr internship assignment. Phase 1 provides the app shell, four work areas, persistent demo sessions, and database health checks. Later phases add the researched directory (50 Indian startups), profile matching, drafts, and test sending.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Next.js, TypeScript, Tailwind CSS, Drizzle ORM, Zod, Neon Postgres, Vitest, and Playwright. One Render web service hosts the UI and API routes.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Use Node.js 24 and run `npm ci`.
+2. Create a Neon Postgres database. Copy `.env.example` to `.env.local` and set `DATABASE_URL` to the pooled Neon URL and `DATABASE_DIRECT_URL` to its direct URL. Never commit this file.
+3. Run `npm run db:migrate` with `DATABASE_DIRECT_URL` set. The migration is checked into `drizzle/`.
+4. Run `npm run dev` and open `http://localhost:3000`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Each browser receives an opaque, HttpOnly, same-site cookie. Only its SHA-256 hash is stored in Postgres. Sessions expire after 14 days. “Reset my demo” deletes the session and its private rows. A cleared cookie loses access to the previous session.
 
-## Learn More
+## Checks
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. `npm test` requires `TEST_DATABASE_URL` to point to a separate migrated database and fails clearly if it is absent. `npm run test:unit` runs checks that do not need Postgres. Run `npx playwright test` with the app and test database available.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Render
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`render.yaml` defines one Node web service. Set `DATABASE_URL` and `DATABASE_DIRECT_URL` in Render's Environment settings. Run `npm run db:migrate` against the direct URL before deploying a schema change; do not seed on application startup. `/api/health` returns 503 when the database cannot be reached. Render's free tier may spin down while idle.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Phase 1 has no founder email sending or LLM calls. Future provider keys must stay in Render environment settings.
