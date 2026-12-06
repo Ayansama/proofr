@@ -2,8 +2,8 @@ import { cookies } from "next/headers";
 import { getDb } from "@/db/client";
 import { profiles } from "@/db/schema";
 import { extractProfile } from "@/lib/profile";
-import { MAX_PDF, PdfInputError, readPdfText } from "@/lib/pdf";
 import { COOKIE_NAME, findSession } from "@/lib/session";
+const MAX_PDF = 5 * 1024 * 1024;
 
 export async function POST(request: Request) {
   const current = await findSession((await cookies()).get(COOKIE_NAME)?.value);
@@ -15,6 +15,7 @@ export async function POST(request: Request) {
   const file = form.get("resume");
   let text = String(form.get("text") ?? "").trim();
   if (file instanceof File && file.size) {
+    const { PdfInputError, readPdfText } = await import("@/lib/pdf");
     try { text = await readPdfText(file); }
     catch (error) {
       if (error instanceof PdfInputError) return Response.json({ error: error.message }, { status: error.status });

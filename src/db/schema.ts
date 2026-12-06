@@ -49,3 +49,38 @@ export const founders = pgTable("founders", {
   emailSourceUrl: text("email_source_url"),
   emailStatus: varchar("email_status", { length: 32 }).notNull().default("not_found"),
 }, (table) => [uniqueIndex("founders_company_name_unique").on(table.companyId, table.name)]);
+
+export const drafts = pgTable("drafts", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  sessionId: uuid("session_id").notNull().references(() => demoSessions.id, { onDelete: "cascade" }),
+  founderId: uuid("founder_id").notNull().references(() => founders.id, { onDelete: "cascade" }),
+  subject: varchar("subject", { length: 180 }).notNull(),
+  body: text("body").notNull(),
+  provider: varchar("provider", { length: 16 }).notNull(),
+  evidenceIds: jsonb("evidence_ids").$type<string[]>().notNull(),
+  evidenceFacts: jsonb("evidence_facts").$type<{ id: string; label: string; value: string; source?: string }[]>().notNull(),
+  fingerprint: varchar("fingerprint", { length: 64 }).notNull(),
+  edited: varchar("edited", { length: 5 }).notNull().default("false"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [uniqueIndex("drafts_session_founder_unique").on(table.sessionId, table.founderId)]);
+
+export const draftGenerationEvents = pgTable("draft_generation_events", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  sessionId: uuid("session_id").references(() => demoSessions.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const draftPreviews = pgTable("draft_previews", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  sessionId: uuid("session_id").notNull().references(() => demoSessions.id, { onDelete: "cascade" }),
+  founderId: uuid("founder_id").notNull().references(() => founders.id, { onDelete: "cascade" }),
+  subject: varchar("subject", { length: 180 }).notNull(),
+  body: text("body").notNull(),
+  provider: varchar("provider", { length: 16 }).notNull(),
+  evidenceIds: jsonb("evidence_ids").$type<string[]>().notNull(),
+  evidenceFacts: jsonb("evidence_facts").$type<{ id: string; label: string; value: string; source?: string }[]>().notNull(),
+  fingerprint: varchar("fingerprint", { length: 64 }).notNull(),
+  expectedUpdatedAt: timestamp("expected_updated_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

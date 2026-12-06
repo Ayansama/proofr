@@ -1,6 +1,6 @@
 # Proofr
 
-A startup outreach workspace for the Proofr internship assignment. Phases 1–3 provide isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, and explainable matching. Later phases add drafts and test sending.
+A startup outreach workspace for the Proofr internship assignment. Phases 1–4 provide isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, explainable matching, and editable drafts. Test sending comes in Phase 5.
 
 ## Stack
 
@@ -12,7 +12,7 @@ Next.js, TypeScript, Tailwind CSS, Drizzle ORM, Zod, Neon Postgres, Vitest, and 
 2. Create a Neon Postgres database. Copy `.env.example` to `.env.local` and set `DATABASE_URL` to the pooled Neon URL and `DATABASE_DIRECT_URL` to its direct URL. Never commit this file.
 3. Run `npm run db:migrate` with `DATABASE_DIRECT_URL` set. The migrations are checked into `drizzle/`.
 4. Run `npm run db:seed` to import the 50 directory records from `data/startups.json`. This is an explicit, repeatable operation; app startup does not seed.
-5. Optionally set `GROQ_API_KEY` and `GROQ_MODEL`, plus `GEMINI_API_KEY` and `GEMINI_MODEL`. Extraction tries Groq, then Gemini, then manual entry. Resume text is sent to the configured provider, so use test data until you are ready to share a real resume with it.
+5. Optionally set `GROQ_API_KEY` and `GROQ_MODEL`, plus `GEMINI_API_KEY` and `GEMINI_MODEL`. Extraction tries Groq, then Gemini, then manual entry. Drafting tries Groq, then Gemini, then a labeled template. Resume text and draft facts are sent to configured providers. Use synthetic data for local checks.
 6. Run `npm run dev` and open `http://localhost:3000`.
 
 Each browser receives an opaque, HttpOnly, same-site cookie. Only its SHA-256 hash is stored in Postgres. Sessions expire after 14 days. “Reset my demo” deletes the session and its private rows. A cleared cookie loses access to the previous session.
@@ -32,3 +32,9 @@ Founder discovery is documented in `docs/founder-discovery.md`. Research agents 
 Profile import accepts a text PDF up to 5 MB, pasted text, or manual facts. A scanned PDF requires manual entry. The uploaded file is parsed in memory and never stored; extracted text is held until the profile is confirmed, then cleared. The matching score is a weighted evidence signal, not a probability or a hiring prediction. Missing founder facts contribute no points. See `src/lib/matching.ts` for the weights and rules.
 
 Groq and Gemini extraction calls are available when their API keys and model IDs are configured. Provider output is validated with Zod and must be reviewed by the visitor. There is no founder email sending yet. Keep provider keys in environment settings, never in the repository.
+
+## Drafts
+
+From Matches, choose **Prepare a draft**. The draft editor shows the saved subject, message, generation provider, and the facts supplied to the writer with founder/company source links. Save edits before leaving. **Preview a new draft** keeps the saved version intact; **Replace saved draft** explicitly applies the preview. A changed profile or founder record marks an old draft as stale, while its original evidence snapshot remains visible. Groq and Gemini each receive one eight-second attempt before the template fallback. Evidence IDs are checked against supplied facts, but the visitor must still review every claim. Draft generation is capped at 10 per session and 100 globally in a rolling 24-hour window by default; `DRAFT_SESSION_LIMIT` and `DRAFT_GLOBAL_LIMIT` can override those limits. Usage stays counted globally after a demo reset.
+
+For an isolated local walkthrough, run `node scripts/run-test-app.mjs` after setting `TEST_DATABASE_URL`; it starts on port 3100 and points the app at the test branch. This requires a Node version supported by the installed Next.js toolchain. `src/lib/draft-live.test.ts` runs only with `LIVE_DRAFT_SMOKE=1` and uses fictional facts to check each configured provider independently.
