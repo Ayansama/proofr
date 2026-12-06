@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "founders_company_name_unique" ON "founders" USING btree ("company_id","name");

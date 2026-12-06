@@ -247,6 +247,41 @@ h1 em {
   cursor: pointer;
   padding: 6px 0;
 }
+.directory { margin-top: 42px; }
+.directory-intro { max-width: 650px; margin-bottom: 30px; }
+.directory-intro > p, .profile-kicker { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.directory-intro h2 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.04em; margin: 8px 0; }
+.directory-intro span { color: var(--muted); line-height: 1.6; }
+.directory-filters { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px; align-items: end; }
+.directory-filters label { display: grid; gap: 7px; color: #526078; font-size: 12px; font-weight: 700; }
+.directory-filters input, .directory-filters select { width: 100%; min-height: 42px; border: 1px solid #ccd5e2; border-radius: 8px; background: white; padding: 0 11px; color: var(--ink); font: inherit; font-size: 14px; }
+.directory-filters input:focus-visible, .directory-filters select:focus-visible { outline: 3px solid #6c91ff; outline-offset: 2px; }
+.directory-filters button { min-height: 42px; border: 0; border-radius: 8px; background: var(--blue); color: white; padding: 0 18px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.directory-count { color: var(--muted); font-size: 13px; margin: 26px 0 15px; }
+.directory-state { padding: 32px 0; color: var(--muted); }
+.company-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.company-card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-width: 0; display: flex; flex-direction: column; }
+.company-card:hover { border-color: #a9baf3; box-shadow: 0 8px 28px #234ba20b; }
+.company-meta { display: flex; flex-wrap: wrap; gap: 7px; color: #5b6e90; font-size: 11px; font-weight: 700; }
+.company-meta span { background: #f1f4fa; border-radius: 20px; padding: 5px 9px; }
+.company-card h3 { font-size: 21px; letter-spacing: -0.03em; margin: 17px 0 10px; overflow-wrap: anywhere; }
+.company-card h3 a:hover, .company-open:hover, .profile-panel a:hover { text-decoration: underline; }
+.company-description { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 19px; }
+.company-founder { font-size: 12px; color: var(--muted); margin: auto 0 15px; }
+.company-founder strong { color: var(--ink); margin-left: 5px; }
+.company-open, .profile-panel a { color: var(--blue); font-size: 13px; font-weight: 700; }
+.founder-profile { margin-top: 38px; }
+.profile-header { margin: 35px 0 25px; }
+.profile-header h2 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.05em; margin: 9px 0; overflow-wrap: anywhere; }
+.profile-header > p:last-child { color: var(--muted); margin: 0; }
+.profile-columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: 15px; align-items: start; }
+.profile-columns > div { display: grid; gap: 15px; }
+.profile-panel { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-width: 0; }
+.profile-panel h3 { margin: 0 0 14px; font-size: 17px; }
+.profile-panel p, .profile-panel dd { color: var(--muted); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.profile-panel dt { font-size: 12px; font-weight: 800; margin-top: 18px; }
+.profile-panel dd { margin: 4px 0 0; }
+@media (max-width: 1000px) { .directory-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .workspace {
     display: block;
@@ -293,4 +328,6 @@ h1 em {
   .empty-panel {
     padding: 26px;
   }
+  .company-grid, .profile-columns, .directory-filters { grid-template-columns: 1fr; }
+  .company-card, .profile-panel { padding: 20px; }
 }

@@ -11,7 +11,8 @@
     "test": "node scripts/require-test-db.mjs && vitest run",
     "test:unit": "vitest run src/lib/session.test.ts src/app/api/health/route.test.ts",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node scripts/seed-startups.mjs"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
