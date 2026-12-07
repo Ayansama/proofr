@@ -1,6 +1,6 @@
 # Proofr
 
-A startup outreach workspace for the Proofr internship assignment. Phases 1–4 provide isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, explainable matching, and editable drafts. Test sending comes in Phase 5.
+A startup outreach workspace for the Proofr internship assignment. Phases 1–5 provide isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, explainable matching, editable drafts, and self-addressed test sends.
 
 ## Stack
 
@@ -19,7 +19,7 @@ Each browser receives an opaque, HttpOnly, same-site cookie. Only its SHA-256 ha
 
 ## Checks
 
-Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. `npm test` requires `TEST_DATABASE_URL` to point to a separate migrated and seeded Neon branch and fails clearly if it is absent. Use its direct connection string. Run `npm run db:migrate:test` before the database tests. `npm run test:unit` runs checks that do not need Postgres. Run `npx playwright test --workers=1` with `DATABASE_URL` pointed at the test branch. `test-data/synthetic-resume.pdf` is a fictional sample for the upload journey.
+Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. `npm test` requires `TEST_DATABASE_URL` to point to a separate migrated and seeded Neon branch and fails clearly if it is absent. Use its direct connection string. Run `npm run db:migrate:test` before the database tests. `npm run test:unit` runs checks that do not need Postgres. Run `npx playwright test --workers=1`; its app uses the test branch on port 3100. `test-data/synthetic-resume.pdf` is a fictional sample for the upload journey.
 
 ## Render
 
@@ -31,10 +31,16 @@ Founder discovery is documented in `docs/founder-discovery.md`. Research agents 
 
 Profile import accepts a text PDF up to 5 MB, pasted text, or manual facts. A scanned PDF requires manual entry. The uploaded file is parsed in memory and never stored; extracted text is held until the profile is confirmed, then cleared. The matching score is a weighted evidence signal, not a probability or a hiring prediction. Missing founder facts contribute no points. See `src/lib/matching.ts` for the weights and rules.
 
-Groq and Gemini extraction calls are available when their API keys and model IDs are configured. Provider output is validated with Zod and must be reviewed by the visitor. There is no founder email sending yet. Keep provider keys in environment settings, never in the repository.
+Groq and Gemini extraction calls are available when their API keys and model IDs are configured. Provider output is validated with Zod and must be reviewed by the visitor. There is no founder email sending. Keep provider keys in environment settings, never in the repository.
 
 ## Drafts
 
 From Matches, choose **Prepare a draft**. The draft editor shows the saved subject, message, generation provider, and the facts supplied to the writer with founder/company source links. Save edits before leaving. **Preview a new draft** keeps the saved version intact; **Replace saved draft** explicitly applies the preview. A changed profile or founder record marks an old draft as stale, while its original evidence snapshot remains visible. Groq and Gemini each receive one eight-second attempt before the template fallback. Evidence IDs are checked against supplied facts, but the visitor must still review every claim. Draft generation is capped at 10 per session and 100 globally in a rolling 24-hour window by default; `DRAFT_SESSION_LIMIT` and `DRAFT_GLOBAL_LIMIT` can override those limits. Usage stays counted globally after a demo reset.
 
 For an isolated local walkthrough, run `node scripts/run-test-app.mjs` after setting `TEST_DATABASE_URL`; it starts on port 3100 and points the app at the test branch. This requires a Node version supported by the installed Next.js toolchain. `src/lib/draft-live.test.ts` runs only with `LIVE_DRAFT_SMOKE=1` and uses fictional facts to check each configured provider independently.
+
+## Test sends and outreach
+
+Set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `TEST_RECIPIENT` on the server. The confirmation screen displays the fixed test recipient and exact saved subject/body. Browser requests cannot select a recipient. A database record reserves one attempt per draft before the HTTPS call, with a unique draft constraint and a matching Resend idempotency key. The recipient and message snapshot remain in the record even if the draft changes. A provider-accepted response means Resend accepted the request, not that it reached the inbox. Rejections are failed; timeouts and ambiguous responses are uncertain. The app does not retry automatically. Test sends are capped at 3 per session and 30 globally in a rolling 24-hour window by default. Override with `TEST_SEND_SESSION_LIMIT` and `TEST_SEND_GLOBAL_LIMIT`; the global count survives a demo reset.
+
+Outreach tracks private notes and a manual founder contact status independently of test send state. A test send never changes founder contact status. With Resend's shared `onboarding@resend.dev` sender, the test recipient must be the Resend account address; use a verified sender domain for other recipients. Apply the Phase 5 migration to each target database before enabling the UI.

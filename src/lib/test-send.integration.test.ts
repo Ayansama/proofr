@@ -1,0 +1,40 @@
+import { afterAll, describe, expect, it, vi } from "vitest";
+import { getPool } from "@/db/client";
+import { createSession } from "./session";
+import { reserveTestSend } from "./test-send";
+
+describe.skipIf(!process.env.TEST_DATABASE_URL)("test send reservation", () => {
+  process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
+  const sessionIds: string[] = [], companyIds: string[] = [];
+  const sendIds: string[] = [];
+  afterAll(async () => { for (const id of sendIds) await getPool().query("delete from test_sends where id=$1", [id]); for (const id of sessionIds) await getPool().query("delete from demo_sessions where id=$1", [id]); for (const id of companyIds) await getPool().query("delete from companies where id=$1", [id]); vi.unstubAllEnvs(); });
+  it("locks exact edited content, ownership, duplicates, and daily limits", async () => {
+    vi.stubEnv("RESEND_API_KEY", "test-only"); vi.stubEnv("RESEND_FROM_EMAIL", "sender@example.com"); vi.stubEnv("TEST_RECIPIENT", "self@example.com");
+    const own = await createSession(), other = await createSession(); sessionIds.push(own.id, other.id);
+    const company = await getPool().query<{ id: string }>("insert into companies(slug,name,website,sector,description,reason,source_url,checked_at) values($1,'Send Test','https://example.com','Software','Test','Test','https://example.com','2026-12-06') returning id", [`send-test-${crypto.randomUUID()}`]); companyIds.push(company.rows[0].id);
+    const founder = await getPool().query<{ id: string }>("insert into founders(company_id,name,role,source_url,checked_at) values($1,'Test Founder','Founder','https://example.com','2026-12-06') returning id", [company.rows[0].id]);
+    const draft = await getPool().query<{ id: string; updated_at: Date }>("insert into drafts(session_id,founder_id,subject,body,provider,evidence_ids,evidence_facts,fingerprint,edited) values($1,$2,'Edited subject','Exact edited message body','template','[]','[]',$3,'true') returning id,updated_at", [own.id, founder.rows[0].id, "a".repeat(64)]);
+    const id = draft.rows[0].id, expected = { subject: "Edited subject", body: "Exact edited message body", updatedAt: draft.rows[0].updated_at.toISOString() };
+    expect((await reserveTestSend(other.id, id, expected)).kind).toBe("missing");
+    expect((await reserveTestSend(own.id, id, { ...expected, body: "tampered" })).kind).toBe("changed");
+    vi.stubEnv("TEST_SEND_SESSION_LIMIT", "0");
+    expect((await reserveTestSend(own.id, id, expected)).kind).toBe("limited");
+    vi.stubEnv("TEST_SEND_SESSION_LIMIT", "3");
+    vi.stubEnv("TEST_SEND_GLOBAL_LIMIT", "0");
+    expect((await reserveTestSend(own.id, id, expected)).kind).toBe("limited");
+    vi.stubEnv("TEST_SEND_GLOBAL_LIMIT", "30");
+    const [first, repeat] = await Promise.all([reserveTestSend(own.id, id, expected), reserveTestSend(own.id, id, expected)]);
+    expect([first.kind, repeat.kind].sort()).toEqual(["duplicate", "reserved"]);
+    const reservation = first.kind === "reserved" ? first : repeat;
+    if (reservation.kind !== "reserved") throw new Error("Expected one reservation");
+    sendIds.push(reservation.id);
+    const saved = await getPool().query<{ recipient: string; subject: string; body: string }>("select recipient,subject,body from test_sends where draft_id=$1", [id]);
+    expect(saved.rows[0]).toMatchObject({ recipient: "self@example.com", subject: expected.subject, body: expected.body });
+    await getPool().query("update drafts set body='later edit' where id=$1", [id]);
+    expect((await reserveTestSend(own.id, id, expected)).kind).toBe("changed");
+    expect((await getPool().query("select body from test_sends where draft_id=$1", [id])).rows[0].body).toBe(expected.body);
+    await getPool().query("delete from demo_sessions where id=$1", [own.id]);
+    const retained = await getPool().query<{ session_id: string | null }>("select session_id from test_sends where id=$1", [sendIds[0]]);
+    expect(retained.rows[0].session_id).toBeNull();
+  }, 30000);
+});

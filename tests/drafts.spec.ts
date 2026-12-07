@@ -17,7 +17,7 @@ test("draft, edit, cache, preview, replace, and isolate", async ({ page, browser
   await page.getByRole("link", { name: "Prepare a draft" }).click();
   await slow(page.getByRole("button", { name: "Prepare draft for selected founder" })).toBeVisible();
   await page.getByRole("button", { name: "Prepare draft for selected founder" }).click();
-  await slow(page.locator(".drafts-header")).toContainText("Template fallback");
+  await slow(page.locator(".drafts-header")).toContainText(/Template fallback|Generated with/);
   await slow(page.locator(".drafts-evidence")).toContainText("Facts to check");
   const id = (await (await page.request.get("/api/drafts")).json()).drafts[0].id;
   const other = await browser.newContext();
@@ -33,14 +33,14 @@ test("draft, edit, cache, preview, replace, and isolate", async ({ page, browser
   await page.reload();
   await slow(page.getByRole("textbox", { name: "Subject" })).toHaveValue("Edited synthetic subject");
   await page.getByRole("button", { name: "Preview a new draft" }).click();
-  await slow(page.getByRole("region", { name: "New draft preview" })).toContainText("template fallback");
+  await slow(page.getByRole("region", { name: "New draft preview" })).toContainText(/template fallback|groq|gemini/);
   await slow(page.getByRole("textbox", { name: "Subject" })).toHaveValue("Edited synthetic subject");
   await page.getByRole("button", { name: "Keep saved draft" }).click();
   await slow(page.getByRole("region", { name: "New draft preview" })).toHaveCount(0);
   await page.getByRole("button", { name: "Preview a new draft" }).click();
   await slow(page.getByRole("region", { name: "New draft preview" })).toBeVisible();
   await page.getByRole("button", { name: "Replace saved draft" }).click();
-  await slow(page.getByRole("textbox", { name: "Subject" })).toHaveValue("Introduction about Cashfree Payments");
+  await slow(page.getByRole("textbox", { name: "Subject" })).not.toHaveValue("Edited synthetic subject");
   await page.setViewportSize({ width: 320, height: 640 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

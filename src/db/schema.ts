@@ -84,3 +84,26 @@ export const draftPreviews = pgTable("draft_previews", {
   expectedUpdatedAt: timestamp("expected_updated_at", { withTimezone: true }).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const testSends = pgTable("test_sends", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  sessionId: uuid("session_id").references(() => demoSessions.id, { onDelete: "set null" }),
+  draftId: uuid("draft_id").references(() => drafts.id, { onDelete: "set null" }),
+  founderId: uuid("founder_id").references(() => founders.id, { onDelete: "set null" }),
+  recipient: varchar("recipient", { length: 320 }).notNull(),
+  subject: varchar("subject", { length: 180 }).notNull(),
+  body: text("body").notNull(),
+  status: varchar("status", { length: 24 }).notNull().default("pending"),
+  providerId: text("provider_id"),
+  error: text("error"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [uniqueIndex("test_sends_draft_unique").on(table.draftId)]);
+
+export const outreachTracking = pgTable("outreach_tracking", {
+  draftId: uuid("draft_id").primaryKey().references(() => drafts.id, { onDelete: "cascade" }),
+  sessionId: uuid("session_id").notNull().references(() => demoSessions.id, { onDelete: "cascade" }),
+  note: text("note").notNull().default(""),
+  status: varchar("status", { length: 32 }).notNull().default("not_contacted"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

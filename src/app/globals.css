@@ -381,3 +381,14 @@ h1 em {
 .drafts-preview { margin-top: 28px; padding: 18px; border: 2px solid #9bb3ed; border-radius: 10px; background: #f6f8ff; }.drafts-preview h3 { margin: 0 0 8px; }.drafts-preview p { color: var(--muted); font-size: 13px; line-height: 1.5; }.drafts-preview pre { white-space: pre-wrap; font: inherit; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; margin: 15px 0; }
 @media (max-width: 1100px) { .drafts-main { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .drafts-workbench { grid-template-columns: 1fr; }.drafts-list, .drafts-editor, .drafts-evidence { padding: 20px; }.drafts-header { display: grid; } }
+.outreach-list { display: grid; gap: 16px; margin-top: 36px; }
+.outreach-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; max-width: 800px; min-width: 0; }
+.outreach-card h2 { margin: 0 0 5px; font-size: 21px; }
+.outreach-card p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.outreach-card label { display: grid; gap: 7px; margin: 18px 0; font-size: 13px; font-weight: 700; }
+.outreach-card :is(select, textarea) { width: 100%; border: 1px solid #bdc9db; border-radius: 8px; padding: 10px; font: inherit; font-weight: 400; color: var(--ink); }
+.outreach-card textarea { resize: vertical; }
+.outreach-card :is(select, textarea, button):focus-visible { outline: 3px solid #6c91ff; outline-offset: 2px; }
+.test-send-record { background: #f3f6ff; border: 1px solid #b6c5e3; border-radius: 9px; padding: 14px; overflow-wrap: anywhere; }
+.test-send-record pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13px; }
+.drafts-preview { overflow-wrap: anywhere; }
