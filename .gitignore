@@ -44,4 +44,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-PHASE_1_REVIEW.md 
+/docs/
+/PHASE_1_REVIEW.md
