@@ -1,12 +1,12 @@
 # Proofr
 
-A startup outreach workspace for the Proofr internship assignment. Phases 1–5 provide isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, explainable matching, editable drafts, and self-addressed test sends.
+A startup outreach workspace for the Proofr internship assignment. The local Phase 6 checkpoint provides isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, explainable matching, editable drafts, self-addressed test-send safeguards, and manual outreach tracking. The [Phase 6 review](docs/phase-6.md) distinguishes local verification from the pending hosted deployment.
 
 The product method, dataset limits, and deployment design are in [`docs/methodology-draft.md`](docs/methodology-draft.md), [`docs/architecture-and-data.md`](docs/architecture-and-data.md), and [`docs/cost-worksheet.md`](docs/cost-worksheet.md). [`docs/walkthrough.md`](docs/walkthrough.md) is a short demo script. The assignment also requires a separate public Google Doc; the local draft is not that submission link.
 
 ## Stack
 
-Next.js, TypeScript, Tailwind CSS, Drizzle ORM, Zod, Neon Postgres, Vitest, and Playwright. One Render web service hosts the UI and API routes.
+Next.js, TypeScript, Tailwind CSS, Drizzle ORM, Zod, Neon Postgres, Vitest, and Playwright. One Railway Node service hosts the UI and API routes.
 
 ## Local setup
 
@@ -23,9 +23,9 @@ Each browser receives an opaque, HttpOnly, same-site cookie. Only its SHA-256 ha
 
 Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. `npm test` requires `TEST_DATABASE_URL` to point to a separate migrated and seeded Neon branch and fails clearly if it is absent. Use its direct connection string. Run `npm run db:migrate:test` before the database tests. `npm run test:unit` runs checks that do not need Postgres. Run `npx playwright test --workers=1`; its app uses the test branch on port 3100. `test-data/synthetic-resume.pdf` is a fictional sample for the upload journey.
 
-## Render
+## Railway
 
-`render.yaml` defines one Node web service. Set `DATABASE_URL` and `DATABASE_DIRECT_URL` in Render's Environment settings. Run `npm run db:migrate` against the direct URL before deploying a schema change, and run `npm run db:seed` after directory updates; do not seed on application startup. `/api/health` returns 503 when the database cannot be reached. Render's free tier may spin down while idle.
+The existing service is [Proofr on Railway](https://proofr-production.up.railway.app/). Railpack reads `.node-version` to use Node 24 and detects the build and start scripts in `package.json`. Set `DATABASE_URL` to the pooled Neon URL and `DATABASE_DIRECT_URL` to the direct URL in Railway's service variables; keep all other keys there as secrets. Run `npm run db:migrate` against the direct URL before deploying a schema change, and run `npm run db:seed` explicitly after directory updates. Do not seed on application startup. Set the Railway health-check path to `/api/health`; that route returns 503 when the database cannot be reached. A 503 means the hosted journey is unavailable until the connection is repaired.
 
 The directory shows source links, checked dates, and email provenance. A published email is **not** a verified mailbox or permission to contact someone. Founder background is left blank where a source did not establish it. The dataset and research limits are documented in `docs/phase-2.md`.
 

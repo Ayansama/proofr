@@ -22,6 +22,13 @@ test("PDF, manual review, ranking and profile changes", async ({ page }) => {
   await slowExpect(page.getByRole("heading", { name: "Ranked founders" })).toBeVisible();
   await slowExpect(page.locator(".match-row").first()).toContainText("65/100");
   await slowExpect(page.locator(".match-detail")).toContainText("Preferred city: Bengaluru");
+  await expect(page.getByRole("link", { name: "Founder source" })).toHaveAttribute("href", /^https:\/\//);
+  await page.getByRole("button", { name: "Table", exact: true }).click();
+  await expect(page.getByRole("table", { name: "Founders ranked by profile evidence" })).toBeVisible();
+  await page.getByRole("button", { name: "Dossier", exact: true }).click();
+  await page.getByRole("searchbox", { name: "Search founders" }).fill("Cashfree");
+  await expect(page.locator(".match-row")).toHaveCount(1);
+  await page.getByRole("searchbox", { name: "Search founders" }).fill("");
   await page.getByRole("link", { name: "Profile", exact: true }).click();
   await page.getByRole("textbox", { name: "Preferred city" }).fill("Mumbai");
   await page.getByRole("button", { name: "Save confirmed profile" }).click();

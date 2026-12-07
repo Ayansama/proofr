@@ -38,8 +38,10 @@ test("test send confirmation, tampering, isolation, tracking, and mobile", async
   await page.reload();
   await expect(page.getByRole("textbox", { name: "Private outreach notes" })).toHaveValue("Follow up manually after reviewing fit.", { timeout: 25000 });
   await expect(page.getByLabel("Actual founder contact status")).toHaveValue("follow_up");
+  await expect(page.getByRole("region", { name: "Follow up" })).toContainText("Akash Sinha");
   await page.setViewportSize({ width: 320, height: 640 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.screenshot({ path: "test-results/outreach-board-mobile.png", fullPage: true });
   await page.route("**/api/test-send", (route) => route.fulfill({ json: { recipient: "self@example.com", configured: true, attemptedDraftIds: [draft.id] } }));
   await page.goto("/drafts");
   await expect(page.getByRole("button", { name: "Review test send" })).toBeDisabled({ timeout: 25000 });

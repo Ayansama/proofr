@@ -523,6 +523,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .drafts-evidence { background: #fbfcff; }
 .drafts-evidence h3 { font-size: 14px; }
 .drafts-actions span { flex-basis: 100%; }
+.drafts-actions .drafts-replace { border: 1px solid #b6c5e3; }
 
 .outreach-list { margin-top: 10px; gap: 16px; }
 .outreach-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
@@ -562,5 +563,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .matches-layout, .drafts-workbench { display: grid; grid-template-columns: 1fr; }
   .match-detail, .drafts-list, .drafts-editor, .drafts-evidence { padding: 18px; }
   .workbench-panel:first-child { padding: 26px 20px; }
+  .pipeline-scroll { overflow-x: visible; }
+  .pipeline-board { min-width: 0; grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
