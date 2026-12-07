@@ -5,6 +5,7 @@ import { getDb } from "@/db/client";
 import { testSends } from "@/db/schema";
 import { COOKIE_NAME, findSession } from "@/lib/session";
 import { finishTestSend, reserveTestSend, sendConfigured, sendTestEmail, testRecipient } from "@/lib/test-send";
+import { isSameOrigin } from "@/lib/same-origin";
 
 const schema = z.strictObject({ draftId: z.uuid(), subject: z.string(), body: z.string(), updatedAt: z.iso.datetime() });
 export async function GET() {
@@ -16,8 +17,7 @@ export async function GET() {
 export async function POST(request: Request) {
   const session = await findSession((await cookies()).get(COOKIE_NAME)?.value);
   if (!session) return Response.json({ error: "Session required" }, { status: 401 });
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) return Response.json({ error: "Invalid origin" }, { status: 403 });
+  if (!isSameOrigin(request)) return Response.json({ error: "Invalid origin" }, { status: 403 });
   const input = schema.safeParse(await request.json().catch(() => null));
   if (!input.success) return Response.json({ error: "Invalid test send request" }, { status: 400 });
   const reservation = await reserveTestSend(session.id, input.data.draftId, input.data);
