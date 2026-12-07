@@ -2,6 +2,8 @@
 
 A startup outreach workspace for the Proofr internship assignment. Phases 1–5 provide isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, explainable matching, editable drafts, and self-addressed test sends.
 
+The product method, dataset limits, and deployment design are in [`docs/methodology-draft.md`](docs/methodology-draft.md), [`docs/architecture-and-data.md`](docs/architecture-and-data.md), and [`docs/cost-worksheet.md`](docs/cost-worksheet.md). [`docs/walkthrough.md`](docs/walkthrough.md) is a short demo script. The assignment also requires a separate public Google Doc; the local draft is not that submission link.
+
 ## Stack
 
 Next.js, TypeScript, Tailwind CSS, Drizzle ORM, Zod, Neon Postgres, Vitest, and Playwright. One Render web service hosts the UI and API routes.

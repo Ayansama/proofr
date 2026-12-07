@@ -53,13 +53,14 @@ export function ProfileWorkbench() {
 
   return <div className="profile-workbench">
     <section className="workbench-panel" aria-label="Import profile">
-      <h2>Start with your experience</h2><p>Upload a text PDF up to 5 MB or paste profile text. You can also enter the fields below directly.</p>
-      <label>Resume PDF<input type="file" accept="application/pdf,.pdf" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></label>
+      <span className="profile-step">1 of 2 · Add your background</span><h2>Start with your experience</h2><p>Upload a text PDF up to 5 MB, paste your background, or enter facts below. You review everything before it shapes a match.</p>
+      <div className="upload-field"><label>Resume PDF<input type="file" accept="application/pdf,.pdf" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></label><span>PDF is read in memory and is not stored.</span></div>
+      <div className="profile-divider"><span>or paste your profile</span></div>
       <label>Profile text<textarea rows={6} value={sourceText} onChange={(event) => { setSourceText(event.target.value); setFile(null); }} placeholder="Paste your education, experience, skills and interests" /></label>
       <button type="button" className="primary" onClick={extract} disabled={busy || (!file && !sourceText.trim())}>{busy ? "Processing…" : "Suggest facts"}</button>
     </section>
     <section className="workbench-panel" aria-label="Review profile facts">
-      <h2>Confirm your facts</h2><p>Edit any suggestion. Leave unknown fields empty. Enter one fact per line.</p>
+      <span className="profile-step">2 of 2 · Review</span><h2>Confirm your facts</h2><p>Edit any suggestion or start here manually. Leave unknown fields empty. Enter one fact per line.</p>
       <div className="facts-grid">{fields.map(({ key, label }) => <label key={key}>{label}<textarea rows={3} value={facts[key].join("\n")} onChange={(event) => { setConfirmed(false); setFacts({ ...facts, [key]: event.target.value.split("\n").map((part) => part.trim()).filter(Boolean) }); }} /></label>)}</div>
       <label>Preferred city<input value={facts.preferredCity} onChange={(event) => { setConfirmed(false); setFacts({ ...facts, preferredCity: event.target.value }); }} placeholder="e.g. Bengaluru" /></label>
       <div className="workbench-actions"><button type="button" className="primary" onClick={save} disabled={busy}>{busy ? "Saving…" : "Save confirmed profile"}</button>{confirmed && <Link className="text-link" href="/matches">See founder matches →</Link>}</div>

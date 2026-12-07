@@ -2,12 +2,12 @@ import Link from "next/link";
 import { ResetButton } from "./reset-button";
 
 const links = [
-  { href: "/", name: "Overview" },
-  { href: "/profile", name: "Profile" },
-  { href: "/discover", name: "Discover" },
-  { href: "/matches", name: "Matches" },
-  { href: "/drafts", name: "Drafts" },
-  { href: "/outreach", name: "Outreach" },
+  { href: "/", name: "Overview", mark: "◫" },
+  { href: "/profile", name: "Profile", mark: "◉" },
+  { href: "/matches", name: "Matches", mark: "≡" },
+  { href: "/drafts", name: "Drafts", mark: "✎" },
+  { href: "/outreach", name: "Outreach", mark: "▦" },
+  { href: "/discover", name: "Directory", mark: "⌕" },
 ];
 
 export function Shell({
@@ -27,7 +27,7 @@ export function Shell({
         <Link className="brand" href="/">
           proofr<span>.</span>
         </Link>
-        <p className="sidebar-caption">STARTUP OUTREACH</p>
+        <p className="sidebar-caption">Startup outreach</p>
         <nav aria-label="Main navigation">
           {links.map((link) => (
             <Link
@@ -36,21 +36,18 @@ export function Shell({
               aria-current={active === link.href ? "page" : undefined}
               className={`nav-link ${active === link.href ? "active" : ""}`}
             >
-              {link.name}
+              <span className="nav-mark" aria-hidden="true">{link.mark}</span><span>{link.name}</span>
             </Link>
           ))}
         </nav>
-        <p className="sidebar-foot">
-          A thoughtful introduction starts with a real connection.
-        </p>
+        <p className="sidebar-foot">A careful introduction starts with evidence.</p>
       </aside>
       <main className="main">
         <header className="topbar">
-          <span>Workspace / {title}</span>
-          <span className="status">● &nbsp; Demo workspace</span>
+          <span>Proofr <span className="breadcrumb-separator">/</span> {title}</span>
+          <span className="status"><span className="status-dot" /> Private demo</span>
         </header>
         <div className="content">
-          <div className="eyebrow">YOUR OUTREACH WORKSPACE</div>
           <h1>{title}</h1>
           <p className="lead">{subtitle}</p>
           {children}
