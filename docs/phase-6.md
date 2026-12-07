@@ -21,7 +21,7 @@ The added Playwright journey confirms profile save; dashboard profile state; ran
 
 - [Centered profile intake](evidence/profile-desktop.png): upload, pasted text, and manual facts remain visible in a clear two-step flow.
 - [Ranked founder dossier](evidence/matches-dossier-desktop.png): search and city filter sit above a compact table; the adjacent dossier shows match reasons and source links.
-- [Draft editor, desktop](evidence/draft-editor-desktop.png) and [mobile](evidence/draft-editor-mobile.png): saved list, editor, and fact evidence keep the message and citations together. At 320 px, panes stack without page overflow.
+- Draft editor, desktop and mobile: saved list, editor, and fact evidence keep the message and citations together. At 320 px, panes stack without page overflow. The browser tests cover these layouts; the screenshots are omitted from the public evidence because they displayed the configured private test recipient.
 - [Manual outreach board, mobile](evidence/outreach-board-mobile.png): status columns stack and a saved follow-up card shows its note. Counts come from records. The screenshot shows no self test recorded for that draft.
 
 These are automated local-browser screenshots. An in-app browser visual walkthrough of the final hosted release remains pending.
