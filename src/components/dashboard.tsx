@@ -27,19 +27,19 @@ export function Dashboard() {
     {!state && !error && <p role="status">Loading your workspace…</p>}
     {state && <>
       <section className="dashboard-start" aria-label="Next step">
-        <div><span className="dashboard-label">Your next step</span><h2>{!state.profile ? "Add your background" : !state.drafts.length ? "Meet your matches" : "Review your messages"}</h2><p>{!state.profile ? "Confirm the facts a founder should know about you." : !state.drafts.length ? "See ranked founders and the evidence behind each connection." : "Your saved drafts are ready for a careful read and edit."}</p></div>
+        <div><h2>{!state.profile ? "Add your background" : !state.drafts.length ? "Review your matches" : "Review your drafts"}</h2><p>{!state.profile ? "Confirm the facts a founder should know about you." : !state.drafts.length ? "See ranked founders and the evidence behind each connection." : "Read and edit your saved messages before any test send."}</p></div>
         <Link className="primary" href={!state.profile ? "/profile" : !state.drafts.length ? "/matches" : "/drafts"}>{!state.profile ? "Create your profile" : !state.drafts.length ? "Explore matches" : "Open drafts"}</Link>
       </section>
       <div className="dashboard-columns">
         <section className="dashboard-panel" aria-label="Saved drafts"><div className="panel-heading"><h2>Ready to review</h2><Link href="/drafts">View drafts</Link></div>
-          {pending.length ? pending.slice(0, 3).map((draft) => <Link className="dashboard-draft" href="/drafts" key={draft.id}><span className="avatar" aria-hidden="true">{draft.founder.slice(0, 1)}</span><span><strong>{draft.founder}</strong><small>{draft.company} · {draft.subject}</small></span><span aria-hidden="true">›</span></Link>) : <p className="panel-empty">No drafts yet. Choose a founder from your matches to prepare one.</p>}
+          {pending.length ? pending.slice(0, 3).map((draft) => <Link className="dashboard-draft" href="/drafts" key={draft.id}><span><strong>{draft.founder}</strong><small>{draft.company} · {draft.subject}</small></span><span className="row-action">Review</span></Link>) : <p className="panel-empty">No drafts yet. Choose a founder from your matches to prepare one.</p>}
         </section>
         <section className="dashboard-panel" aria-label="Workspace progress"><div className="panel-heading"><h2>Workspace progress</h2></div>
           <dl className="progress-list"><div><dt>Profile</dt><dd>{state.profile ? "Confirmed" : "Needs review"}</dd></div><div><dt>Saved drafts</dt><dd>{state.drafts.length}</dd></div><div><dt>Test attempts</dt><dd>{testAttempts}</dd></div><div><dt>Manual contact updates</dt><dd>{manualContacts}</dd></div></dl>
           <p className="panel-note">A test email goes only to your configured inbox. It never marks a founder as contacted.</p>
         </section>
       </div>
-      <section className="dashboard-actions" aria-label="Shortcuts"><h2>Keep moving</h2><div><Link href="/profile">Edit profile <span aria-hidden="true">↗</span></Link><Link href="/matches">View ranked founders <span aria-hidden="true">↗</span></Link><Link href="/outreach">Update tracker <span aria-hidden="true">↗</span></Link></div></section>
+      <nav className="dashboard-actions" aria-label="Workspace shortcuts"><Link href="/profile">Edit profile</Link><Link href="/matches">View ranked founders</Link><Link href="/outreach">Update tracker</Link></nav>
       <details className="dashboard-guide"><summary>How Proofr works</summary><ol><li>Confirm your background in Profile.</li><li>Review ranked founders and their source links in Matches.</li><li>Edit a draft before any optional self-addressed test send.</li><li>Record real contact and next steps manually in Outreach.</li></ol></details>
     </>}
   </div>;

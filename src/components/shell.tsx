@@ -2,12 +2,12 @@ import Link from "next/link";
 import { ResetButton } from "./reset-button";
 
 const links = [
-  { href: "/", name: "Overview", mark: "◫" },
-  { href: "/profile", name: "Profile", mark: "◉" },
-  { href: "/matches", name: "Matches", mark: "≡" },
-  { href: "/drafts", name: "Drafts", mark: "✎" },
-  { href: "/outreach", name: "Outreach", mark: "▦" },
-  { href: "/discover", name: "Directory", mark: "⌕" },
+  { href: "/", name: "Overview" },
+  { href: "/profile", name: "Profile" },
+  { href: "/matches", name: "Matches" },
+  { href: "/drafts", name: "Drafts" },
+  { href: "/outreach", name: "Outreach" },
+  { href: "/discover", name: "Directory" },
 ];
 
 export function Shell({
@@ -27,7 +27,7 @@ export function Shell({
         <Link className="brand" href="/">
           proofr<span>.</span>
         </Link>
-        <p className="sidebar-caption">Startup outreach</p>
+        <p className="sidebar-caption">Applicant workspace</p>
         <nav aria-label="Main navigation">
           {links.map((link) => (
             <Link
@@ -36,16 +36,16 @@ export function Shell({
               aria-current={active === link.href ? "page" : undefined}
               className={`nav-link ${active === link.href ? "active" : ""}`}
             >
-              <span className="nav-mark" aria-hidden="true">{link.mark}</span><span>{link.name}</span>
+              {link.name}
             </Link>
           ))}
         </nav>
-        <p className="sidebar-foot">A careful introduction starts with evidence.</p>
+        <p className="sidebar-foot">Founder research, drafts, and outreach in one place.</p>
       </aside>
       <main className="main">
         <header className="topbar">
           <span>Proofr <span className="breadcrumb-separator">/</span> {title}</span>
-          <span className="status"><span className="status-dot" /> Private demo</span>
+          <span className="status">Private demo</span>
         </header>
         <div className="content">
           <h1>{title}</h1>

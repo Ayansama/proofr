@@ -20,7 +20,7 @@ export function Directory({ initialFilters }: { initialFilters: { q: string; sec
   }, [initialFilters]);
 
   return <section className="directory" aria-label="Founder directory">
-    <div className="directory-intro"><p>THE DIRECTORY</p><h2>Find a founder to learn about.</h2><span>50 sourced Indian technology companies. Founder contact details appear only when a public source supports them.</span></div>
+    <div className="directory-intro"><h2>Explore companies</h2><p>50 sourced Indian technology companies. Founder contact details appear only when a public source supports them.</p></div>
     <search><form action="/discover" method="get" className="directory-filters">
       <label>Search company or founder<input name="q" type="search" value={filters.q} onChange={(event) => setFilters({ ...filters, q: event.target.value })} placeholder="e.g. Razorpay" /></label>
       <label>Sector<select name="sector" value={filters.sector} onChange={(event) => setFilters({ ...filters, sector: event.target.value })}><option value="">All sectors</option>{data?.sectors.map((sector) => <option key={sector}>{sector}</option>)}</select></label>
@@ -36,7 +36,7 @@ export function Directory({ initialFilters }: { initialFilters: { q: string; sec
         <h3><Link href={`/discover/${company.slug}`}>{company.name}</Link></h3>
         <p className="company-description">{company.description}</p>
         <p className="company-founder">Founder <strong>{company.founderName}</strong></p>
-        <Link className="company-open" href={`/discover/${company.slug}`}>View founder and sources <span aria-hidden="true">↗</span></Link>
+        <Link className="company-open" href={`/discover/${company.slug}`}>View founder and sources</Link>
       </article>)}</div>}
     </>}
   </section>;

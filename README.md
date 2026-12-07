@@ -1,8 +1,8 @@
 # Proofr
 
-A startup outreach workspace for the Proofr internship assignment. The local Phase 6 checkpoint provides isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, explainable matching, editable drafts, self-addressed test-send safeguards, and manual outreach tracking. The [Phase 6 review](docs/phase-6.md) distinguishes local verification from the pending hosted deployment.
+A startup outreach workspace for the Proofr internship assignment. It provides isolated demo sessions, a sourced directory of 50 Indian technology companies and founders, resume intake, confirmed profiles, explainable matching, editable drafts, self-addressed test-send safeguards, and manual outreach tracking.
 
-The product method, dataset limits, and deployment design are in [`docs/methodology-draft.md`](docs/methodology-draft.md), [`docs/architecture-and-data.md`](docs/architecture-and-data.md), and [`docs/cost-worksheet.md`](docs/cost-worksheet.md). [`docs/walkthrough.md`](docs/walkthrough.md) is a short demo script. The assignment also requires a separate public Google Doc; the local draft is not that submission link.
+The assignment methodology and review notes are maintained separately from this repository. The owner prepares the required public Google Doc.
 
 ## Stack
 
@@ -27,9 +27,9 @@ Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. `npm t
 
 The existing service is [Proofr on Railway](https://proofr-production.up.railway.app/). Railpack reads `.node-version` to use Node 24 and detects the build and start scripts in `package.json`. Set `DATABASE_URL` to the pooled Neon URL and `DATABASE_DIRECT_URL` to the direct URL in Railway's service variables; keep all other keys there as secrets. Run `npm run db:migrate` against the direct URL before deploying a schema change, and run `npm run db:seed` explicitly after directory updates. Do not seed on application startup. Set the Railway health-check path to `/api/health`; that route returns 503 when the database cannot be reached. A 503 means the hosted journey is unavailable until the connection is repaired.
 
-The directory shows source links, checked dates, and email provenance. A published email is **not** a verified mailbox or permission to contact someone. Founder background is left blank where a source did not establish it. The dataset and research limits are documented in `docs/phase-2.md`.
+The directory shows source links, checked dates, and email provenance. A published email is **not** a verified mailbox or permission to contact someone. Founder background is left blank where a source did not establish it. The curated seed data is in `data/startups.json`.
 
-Founder discovery is documented in `docs/founder-discovery.md`. Research agents return review batches under `data/research/`; validate one with `npm run research:validate -- --file=...`, inspect the dry run with `npm run research:import -- --file=...`, and use `--apply` only after human review. The importer uses the direct Neon connection and never guesses or silently replaces a founder identity.
+Research agents return founder review batches under `data/research/`; validate one with `npm run research:validate -- --file=...`, inspect the dry run with `npm run research:import -- --file=...`, and use `--apply` only after human review. The importer uses the direct Neon connection and never guesses or silently replaces a founder identity.
 
 Profile import accepts a text PDF up to 5 MB, pasted text, or manual facts. A scanned PDF requires manual entry. The uploaded file is parsed in memory and never stored; extracted text is held until the profile is confirmed, then cleared. The matching score is a weighted evidence signal, not a probability or a hiring prediction. Missing founder facts contribute no points. See `src/lib/matching.ts` for the weights and rules.
 
