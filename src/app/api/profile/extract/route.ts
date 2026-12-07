@@ -15,11 +15,14 @@ export async function POST(request: Request) {
   const file = form.get("resume");
   let text = String(form.get("text") ?? "").trim();
   if (file instanceof File && file.size) {
-    const { PdfInputError, readPdfText } = await import("@/lib/pdf");
-    try { text = await readPdfText(file); }
+    try {
+      const { readPdfText } = await import("@/lib/pdf");
+      text = await readPdfText(file);
+    }
     catch (error) {
-      if (error instanceof PdfInputError) return Response.json({ error: error.message }, { status: error.status });
-      throw error;
+      if (error instanceof Error && "status" in error && typeof error.status === "number") return Response.json({ error: error.message }, { status: error.status });
+      console.error("PDF extraction unavailable", error instanceof Error ? error.name : "unknown");
+      return Response.json({ error: "PDF processing is unavailable. Paste your text or try again later." }, { status: 503 });
     }
   }
   if (!text || text.length > 30000) return Response.json({ error: "Add profile text up to 30,000 characters" }, { status: 400 });

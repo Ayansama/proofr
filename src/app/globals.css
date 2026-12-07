@@ -247,9 +247,13 @@ dd, .directory-count, .match-list td b, .match-detail-head strong,
 .workbench-panel > p { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .workbench-panel label { margin: 16px 0; }
 .workbench-panel :is(input, textarea) { width: 100%; font-weight: 400; text-transform: none; }
-.workbench-panel input[type="file"] { padding: 7px; }
 .upload-field { padding: 2px 13px 10px; border: 1px solid var(--line); background: var(--canvas); }
 .upload-field span { color: var(--muted); font: 400 11px/1.4 var(--font-mono); }
+.file-picker { position: relative; display: grid; gap: 7px; margin: 0 !important; }
+.file-picker-control { display: block; min-height: 38px; padding: 9px 11px; border: 1px solid var(--line); background: var(--surface-muted); color: var(--ink) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-picker:hover .file-picker-control { border-color: var(--line-strong); }
+.file-picker:focus-within .file-picker-control { background: var(--surface); border-color: var(--ink); outline: 2px solid var(--accent); outline-offset: 3px; }
+.file-input-hidden { position: absolute; width: 1px !important; height: 1px; padding: 0 !important; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .profile-divider { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font: 400 10px/1.4 var(--font-mono); text-transform: uppercase; }
 .facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .workbench-actions, .match-links, .drafts-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 11px 16px; }

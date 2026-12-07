@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProfileFacts } from "@/lib/profile";
 import { useSessionReady } from "./session-gate";
 const emptyProfile: ProfileFacts = { education: [], employers: [], skills: [], interests: [], targetRoles: [], preferredCity: "" };
@@ -17,6 +17,7 @@ export function ProfileWorkbench() {
   const [facts, setFacts] = useState<ProfileFacts>(emptyProfile);
   const [sourceText, setSourceText] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
@@ -33,8 +34,8 @@ export function ProfileWorkbench() {
       const response = await fetch("/api/profile/extract", { method: "POST", body: form });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
-      setFacts(data.facts ?? emptyProfile);
-      setSourceText(data.sourceText); setConfirmed(false);
+      if (data.facts) { setFacts(data.facts); setConfirmed(false); }
+      setSourceText(data.sourceText);
       setStatus(data.provider === "manual" ? "Automatic extraction was unavailable. Your text is ready for manual review." : `Suggested facts from ${data.provider}. Review every field before saving.`);
     } catch (error) { setStatus(error instanceof Error ? error.message : "Could not process profile."); }
     finally { setBusy(false); }
@@ -46,7 +47,7 @@ export function ProfileWorkbench() {
       const response = await fetch("/api/profile", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(facts) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
-      setConfirmed(true); setSourceText(""); setFile(null); setStatus("Profile saved. Your matches now use these confirmed facts.");
+      setConfirmed(true); setSourceText(""); setFile(null); if (fileInputRef.current) fileInputRef.current.value = ""; setStatus("Profile saved. Your matches now use these confirmed facts.");
     } catch (error) { setStatus(error instanceof Error ? error.message : "Could not save profile."); }
     finally { setBusy(false); }
   }
@@ -54,9 +55,9 @@ export function ProfileWorkbench() {
   return <div className="profile-workbench">
     <section className="workbench-panel" aria-label="Import profile">
       <span className="profile-step">1 of 2 · Add your background</span><h2>Start with your experience</h2><p>Upload a text PDF up to 5 MB, paste your background, or enter facts below. You review everything before it shapes a match.</p>
-      <div className="upload-field"><label>Resume PDF<input type="file" accept="application/pdf,.pdf" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></label><span>PDF is read in memory and is not stored.</span></div>
+      <div className="upload-field"><label className="file-picker">Resume PDF<span className="file-picker-control">{file?.name ?? "Choose file"}</span><input ref={fileInputRef} className="file-input-hidden" type="file" accept="application/pdf,.pdf" aria-label="Choose a resume PDF" onChange={(event) => setFile(event.target.files?.[0] ?? null)} /></label><span>PDF is read in memory and is not stored.</span></div>
       <div className="profile-divider"><span>or paste your profile</span></div>
-      <label>Profile text<textarea rows={6} value={sourceText} onChange={(event) => { setSourceText(event.target.value); setFile(null); }} placeholder="Paste your education, experience, skills and interests" /></label>
+      <label>Profile text<textarea rows={6} value={sourceText} onChange={(event) => { setSourceText(event.target.value); setFile(null); if (fileInputRef.current) fileInputRef.current.value = ""; }} placeholder="Paste your education, experience, skills and interests" /></label>
       <button type="button" className="primary" onClick={extract} disabled={busy || (!file && !sourceText.trim())}>{busy ? "Processing…" : "Suggest facts"}</button>
     </section>
     <section className="workbench-panel" aria-label="Review profile facts">

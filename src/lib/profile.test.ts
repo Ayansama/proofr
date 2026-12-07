@@ -20,6 +20,18 @@ describe("profile extraction", () => {
     expect(await extractProfile("Studied at Test University.")).toMatchObject({ provider: "groq", facts: { education: ["Test University"] } });
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+  it("accepts a detailed skills list and trims model settings", async () => {
+    vi.stubEnv("GROQ_API_KEY", " test-key \n"); vi.stubEnv("GROQ_MODEL", " openai/gpt-oss-20b\n");
+    vi.stubEnv("GEMINI_API_KEY", "");
+    const skills = Array.from({ length: 46 }, (_, index) => `Skill ${index + 1}`);
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify({ education: ["Test University"], employers: [], skills, interests: [], targetRoles: [], preferredCity: "" }) } }] }) });
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await extractProfile("Test University; many explicitly listed skills.");
+    expect(result).toMatchObject({ provider: "groq", facts: { skills } });
+    const request = fetchMock.mock.calls[0][1];
+    expect(JSON.parse(request.body).model).toBe("openai/gpt-oss-20b");
+    expect(request.headers.Authorization).toBe("Bearer test-key");
+  });
   it("falls back to Gemini when Groq returns invalid facts, then to manual if both fail", async () => {
     vi.stubEnv("GROQ_API_KEY", "test-key"); vi.stubEnv("GROQ_MODEL", "test-model");
     vi.stubEnv("GEMINI_API_KEY", "test-key"); vi.stubEnv("GEMINI_MODEL", "test-model");

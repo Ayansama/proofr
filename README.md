@@ -2,6 +2,12 @@
 
 Proofr is a private workspace for finding relevant Indian startup founders and preparing thoughtful outreach. It brings a sourced company directory, profile matching, draft writing, and outreach tracking into one guided workflow.
 
+## Local runtime
+
+Proofr uses Node.js 24.22.3. Run `npm ci` (including development dependencies), then `npm run runtime` to verify the project runtime and `npm run dev` to start the app. The project installs its own Node executable, which npm scripts select automatically even if the terminal's bare `node` command points to an older system version. Use npm scripts for development, builds, tests, and database commands. Restart any server that was already running before this installation.
+
+For deployment, the `engines.node` setting requires Node 24; `.node-version` and `.nvmrc` pin the tested version. A production install that omits development dependencies must provide Node 24 through its hosting environment.
+
 ## Features
 
 - Browse a curated directory of 50 Indian technology companies and founders, with source links and checked dates.
