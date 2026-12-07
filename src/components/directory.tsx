@@ -31,12 +31,11 @@ export function Directory({ initialFilters }: { initialFilters: { q: string; sec
     {!data && !error && <p role="status" className="directory-state">Loading companies…</p>}
     {data && <><p className="directory-count" role="status">{data.total} {data.total === 1 ? "company" : "companies"} found</p>
       {data.total === 0 ? <div className="empty-panel"><h2>No matching companies</h2><p>Try another name, sector, or city.</p><Link className="text-link" href="/discover">Clear filters</Link></div> :
-      <div className="company-grid">{data.results.map((company) => <article className="company-card" key={company.slug}>
+      <div className="company-grid"><div className="company-table-head" aria-hidden="true"><span>Company</span><span>Sector / city</span><span>Founder</span><span>Record</span></div>{data.results.map((company) => <article className="company-card" key={company.slug}>
+        <div className="company-identity"><h3><Link href={`/discover/${company.slug}`}>{company.name}</Link></h3><p className="company-description">{company.description}</p></div>
         <div className="company-meta"><span>{company.sector}</span><span>{company.city ?? "Location not listed"}</span></div>
-        <h3><Link href={`/discover/${company.slug}`}>{company.name}</Link></h3>
-        <p className="company-description">{company.description}</p>
-        <p className="company-founder">Founder <strong>{company.founderName}</strong></p>
-        <Link className="company-open" href={`/discover/${company.slug}`}>View founder and sources</Link>
+        <p className="company-founder">{company.founderName}</p>
+        <Link className="company-open" href={`/discover/${company.slug}`}>View sources</Link>
       </article>)}</div>}
     </>}
   </section>;
